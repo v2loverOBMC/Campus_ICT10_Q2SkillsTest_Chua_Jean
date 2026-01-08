@@ -1,0 +1,59 @@
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+clubs = {
+    "computer": {
+        "name": "Computer Club",
+        "description": "Learn how to program like a Pro!",
+        "meeting_time": "Friday 3:30 PM",
+        "location": "Computer Lab",
+        "moderator": "Mr. Balajadia",
+        "members": 15
+    },
+    "science": {
+        "name": "Science Club",
+        "description": "Experiment and learn more about Science!",
+        "meeting_time": "Wednesday 3:30 PM",
+        "location": "Science Laboratory",
+        "moderator": "Ms. Trinidad",
+        "members": 15
+    },
+    "arts": {
+        "name": "Arts Club",
+        "description": "Unleash your Inner Artist!",
+        "meeting_time": "Monday 3:30 PM",
+        "location": "Music & Arts Room",
+        "moderator": "Ms. Aguirre",
+        "members": 15
+    },
+    "sports": {
+        "name": "Sports Club",
+        "description": "Keep Fit and stay Healthy!",
+        "meeting_time": "Thursday 3:30 PM",
+        "location": "Basketball Court",
+        "moderator": "Mr. Layug",
+        "members": 15
+    },
+    "music": {
+        "name": "Music Club",
+        "description": "Play and Learn Instruments!",
+        "meeting_time": "Tuesday 3:30 PM",
+        "location": "Music & Arts Room",
+        "moderator": "Mr. Cuballa",
+        "members": 15
+    }
+}
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    selected_club = None
+    club_info = None
+
+    if request.method == "POST":
+        selected_club = request.form.get("club")
+        club_info = clubs.get(selected_club)
+
+    return render_template("index.html", clubs=clubs, selected_club=selected_club, club_info=club_info)
+
+if __name__ == "__main__":
+    app.run(debug=True)
